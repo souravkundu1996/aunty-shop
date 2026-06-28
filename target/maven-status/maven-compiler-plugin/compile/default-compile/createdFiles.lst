@@ -1,0 +1,9 @@
+com\auntyshop\controller\AdminController.class
+com\auntyshop\repository\ProductRepository.class
+com\auntyshop\controller\ProductController.class
+com\auntyshop\config\GlobalExceptionHandler.class
+com\auntyshop\service\ProductService.class
+com\auntyshop\AuntyShopApplication.class
+com\auntyshop\model\ProductResponse.class
+com\auntyshop\model\Product.class
+com\auntyshop\config\SecurityConfig.class

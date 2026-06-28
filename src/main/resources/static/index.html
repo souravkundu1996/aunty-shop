@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Aunty's Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+          --rose:    #c0666a;
+          --rose-lt: #f5e6e7;
+          --ink:     #1e1a1b;
+          --muted:   #7a6f70;
+          --sand:    #faf7f5;
+          --white:   #ffffff;
+          --border:  #ecddd9;
+          --radius:  14px;
+          --shadow:  0 4px 24px rgba(192,102,106,0.10);
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--sand); color: var(--ink); min-height: 100vh; }
+
+        header {
+          background: var(--white); border-bottom: 1px solid var(--border);
+          padding: 0 2rem; display: flex; align-items: center;
+          justify-content: space-between; height: 68px;
+          position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--rose); letter-spacing: -0.5px; }
+        .logo span { color: var(--ink); }
+
+        .tabs { display: flex; gap: 4px; background: var(--rose-lt); padding: 4px; border-radius: 10px; }
+        .tab {
+          padding: 7px 20px; border: none; border-radius: 7px;
+          font-size: 0.85rem; font-weight: 500; cursor: pointer;
+          background: transparent; color: var(--muted); transition: all 0.2s;
+          text-decoration: none; display: inline-block;
+        }
+        .tab.active { background: var(--white); color: var(--rose); box-shadow: 0 1px 6px rgba(0,0,0,0.08); }
+
+        main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.4rem; }
+        .section-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+
+        .filter-bar { display: flex; gap: 10px; margin-bottom: 2rem; flex-wrap: wrap; }
+        .filter-btn {
+          padding: 8px 20px; border: 1.5px solid var(--border); border-radius: 50px;
+          background: var(--white); font-size: 0.85rem; font-weight: 500;
+          cursor: pointer; color: var(--muted); transition: all 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover { border-color: var(--rose); color: var(--rose); background: var(--rose-lt); }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+        .card {
+          background: var(--white); border-radius: var(--radius); overflow: hidden;
+          box-shadow: var(--shadow); border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(192,102,106,0.15); }
+        .card-img {
+          width: 100%; height: 200px; background: var(--rose-lt);
+          display: flex; align-items: center; justify-content: center; font-size: 3rem;
+        }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .card-body { padding: 1rem 1.2rem 1.2rem; }
+        .card-category { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--rose); margin-bottom: 4px; }
+        .card-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 6px; line-height: 1.3; }
+        .card-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .card-footer { display: flex; align-items: center; justify-content: space-between; }
+        .price { font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+        .price::before { content: '\20B9'; font-size: 0.85rem; vertical-align: super; margin-right: 1px; }
+        .badge { font-size: 0.72rem; padding: 3px 10px; border-radius: 50px; background: var(--rose-lt); color: var(--rose); font-weight: 500; }
+
+        .empty { text-align: center; padding: 5rem 2rem; color: var(--muted); }
+        .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .empty h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--ink); margin-bottom: 0.5rem; }
+
+        .form-card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--border); padding: 2rem; max-width: 560px; }
+        .form-row { margin-bottom: 1.2rem; }
+        label { display: block; font-size: 0.82rem; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+        label .req { color: var(--rose); }
+        input[type="text"], input[type="number"], textarea, select {
+          width: 100%; padding: 10px 14px; border: 1.5px solid var(--border);
+          border-radius: 8px; font-size: 0.9rem; font-family: 'Inter', sans-serif;
+          color: var(--ink); background: var(--white); outline: none; transition: border-color 0.2s;
+        }
+        input:focus, textarea:focus, select:focus { border-color: var(--rose); }
+        textarea { resize: vertical; min-height: 80px; }
+
+        .upload-box {
+          border: 2px dashed var(--border); border-radius: 8px; padding: 1.5rem;
+          text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; position: relative;
+        }
+        .upload-box:hover { border-color: var(--rose); background: var(--rose-lt); }
+        .upload-box input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+        .upload-icon { font-size: 1.8rem; margin-bottom: 6px; }
+        .upload-text { font-size: 0.85rem; color: var(--muted); }
+        .upload-text strong { color: var(--rose); }
+        #preview-wrap { margin-top: 10px; display: none; }
+        #preview-wrap img { max-height: 120px; border-radius: 8px; border: 1px solid var(--border); }
+
+        .btn-primary {
+          width: 100%; padding: 12px; background: var(--rose); color: var(--white);
+          border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600;
+          cursor: pointer; font-family: 'Inter', sans-serif; transition: background 0.2s, transform 0.1s;
+        }
+        .btn-primary:hover { background: #a8484c; }
+        .btn-primary:active { transform: scale(0.98); }
+        .btn-primary:disabled { background: var(--border); cursor: not-allowed; }
+
+        .toast {
+          position: fixed; bottom: 2rem; right: 2rem; padding: 12px 20px;
+          border-radius: 10px; font-size: 0.9rem; font-weight: 500; color: white;
+          z-index: 999; opacity: 0; transform: translateY(10px);
+          transition: all 0.3s; pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .toast.success { background: #2d7a4f; }
+        .toast.error   { background: #c0444a; }
+
+        .spinner { display: inline-block; width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--rose); border-radius: 50%; animation: spin 0.7s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-wrap { text-align: center; padding: 4rem; }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        @media (max-width: 600px) {
+          header { padding: 0 1rem; }
+          .logo { font-size: 1.2rem; }
+          .row-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Rakhi's<span> Collection</span></div>
+    <div class="tabs">
+        <button class="tab active" id="shop-tab-btn" onclick="showTab('shop')">&#128722; Shop</button>
+        <a href="/login.html" class="tab" id="login-btn">&#128272; Login</a>
+        <button class="tab" id="admin-tab" onclick="checkAndShowAddTab()" style="display:none">+ Add Product</button>
+        <button class="tab" id="logout-btn" onclick="logout()" style="display:none">Logout</button>
+    </div>
+</header>
+
+<main>
+    <!-- SHOP TAB -->
+    <section id="tab-shop">
+        <h1 class="section-title">Our Products</h1>
+        <p class="section-sub">Freshly baked cakes &amp; handcrafted bags, made with love.</p>
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterProducts('ALL', this)">All</button>
+            <button class="filter-btn" onclick="filterProducts('CAKE', this)">Cakes</button>
+            <button class="filter-btn" onclick="filterProducts('BAG', this)">Bags</button>
+        </div>
+        <div id="loading" class="loading-wrap"><div class="spinner"></div></div>
+        <div id="grid" class="grid" style="display:none;"></div>
+        <div id="empty" class="empty" style="display:none;">
+            <div class="empty-icon">&#128218;</div>
+            <h3>Nothing here yet</h3>
+            <p>Add your first product using the Add Product tab.</p>
+        </div>
+    </section>
+
+    <!-- ADD PRODUCT TAB -->
+    <section id="tab-add" style="display:none;">
+        <h1 class="section-title">Add a Product</h1>
+        <p class="section-sub">Fill in the details and the product will appear in the shop instantly.</p>
+        <div class="form-card">
+            <div class="form-row">
+                <label>Product Name <span class="req">*</span></label>
+                <input type="text" id="f-name" placeholder="e.g. Chocolate Brownie Cake" />
+            </div>
+            <div class="row-2">
+                <div class="form-row">
+                    <label>Price (Rs.) <span class="req">*</span></label>
+                    <input type="number" id="f-price" placeholder="500" min="1" />
+                </div>
+                <div class="form-row">
+                    <label>Category <span class="req">*</span></label>
+                    <select id="f-category">
+                        <option value="CAKE">Cake</option>
+                        <option value="BAG">Bag</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <label>Description</label>
+                <textarea id="f-desc" placeholder="Describe the product briefly..."></textarea>
+            </div>
+            <div class="form-row">
+                <label>Product Image</label>
+                <div class="upload-box">
+                    <input type="file" id="f-image" accept="image/*" onchange="previewImage(this)" />
+                    <div class="upload-icon">&#128247;</div>
+                    <div class="upload-text">Click to upload or drag &amp; drop<br/><strong>JPG, PNG, WEBP</strong> - max 5MB</div>
+                    <div id="preview-wrap"><img id="img-preview" src="" alt="preview"/></div>
+                </div>
+            </div>
+            <button class="btn-primary" id="submit-btn" onclick="submitProduct()">Add to Shop</button>
+        </div>
+    </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var API = '/api/products';
+var allProducts = [];
+
+function showTab(name) {
+    document.getElementById('tab-shop').style.display = (name === 'shop') ? '' : 'none';
+    document.getElementById('tab-add').style.display  = (name === 'add')  ? '' : 'none';
+    document.getElementById('shop-tab-btn').classList.toggle('active', name === 'shop');
+    document.getElementById('admin-tab').classList.toggle('active', name === 'add');
+    if (name === 'shop') loadProducts();
+}
+
+function loadProducts() {
+    document.getElementById('loading').style.display = '';
+    document.getElementById('grid').style.display    = 'none';
+    document.getElementById('empty').style.display   = 'none';
+
+    fetch(API, { credentials: 'same-origin' })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+            allProducts = data;
+            renderGrid(allProducts);
+        })
+        .catch(function() {
+            showToast('Could not connect to the server.', 'error');
+            document.getElementById('loading').style.display = 'none';
+        });
+}
+
+function renderGrid(products) {
+    document.getElementById('loading').style.display = 'none';
+    if (!products.length) {
+        document.getElementById('empty').style.display = '';
+        document.getElementById('grid').style.display  = 'none';
+        return;
+    }
+    var grid = document.getElementById('grid');
+    grid.style.display = '';
+    var html = '';
+    for (var i = 0; i < products.length; i++) {
+        var p = products[i];
+        var imgHtml = p.imageUrl
+            ? '<img src="' + p.imageUrl + '" alt="' + p.name + '" onerror="this.parentElement.innerHTML=\'&#128230;\'" />'
+            : (p.category === 'CAKE' ? '&#127874;' : '&#128092;');
+        var descHtml = p.description ? '<div class="card-desc">' + p.description + '</div>' : '';
+        var badgeLabel = p.category === 'CAKE' ? 'Cake' : 'Bag';
+        html += '<div class="card">'
+             +    '<div class="card-img">' + imgHtml + '</div>'
+             +    '<div class="card-body">'
+             +      '<div class="card-category">' + p.category + '</div>'
+             +      '<div class="card-name">' + p.name + '</div>'
+             +      descHtml
+             +      '<div class="card-footer">'
+             +        '<div class="price">' + p.price + '</div>'
+             +        '<span class="badge">' + badgeLabel + '</span>'
+             +      '</div>'
+             +    '</div>'
+             +  '</div>';
+    }
+    grid.innerHTML = html;
+}
+
+function filterProducts(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    var filtered = (category === 'ALL') ? allProducts : allProducts.filter(function(p) { return p.category === category; });
+    renderGrid(filtered);
+}
+
+function previewImage(input) {
+    var wrap = document.getElementById('preview-wrap');
+    var img  = document.getElementById('img-preview');
+    if (input.files && input.files[0]) {
+        img.src = URL.createObjectURL(input.files[0]);
+        wrap.style.display = '';
+    }
+}
+
+function checkAndShowAddTab() {
+    fetch('/api/admin/check', { credentials: 'same-origin' })
+        .then(function(r) {
+            if (r.ok) {
+                showTab('add');
+            } else {
+                location.href = '/login.html';
+            }
+        })
+        .catch(function() { location.href = '/login.html'; });
+}
+
+function logout() {
+    fetch('/perform_logout', { method: 'POST', credentials: 'same-origin' })
+        .then(function() { location.href = '/'; });
+}
+
+function submitProduct() {
+    var name      = document.getElementById('f-name').value.trim();
+    var price     = document.getElementById('f-price').value.trim();
+    var category  = document.getElementById('f-category').value;
+    var desc      = document.getElementById('f-desc').value.trim();
+    var imageFile = document.getElementById('f-image').files[0];
+
+    if (!name)  { showToast('Please enter a product name.', 'error'); return; }
+    if (!price) { showToast('Please enter a price.', 'error'); return; }
+
+    var btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Adding...';
+
+    var form = new FormData();
+    form.append('name', name);
+    form.append('price', price);
+    form.append('category', category);
+    if (desc) form.append('description', desc);
+    if (imageFile) form.append('image', imageFile, imageFile.name);
+
+    fetch(API, { method: 'POST', credentials: 'same-origin', body: form })
+        .then(function(res) {
+            var contentType = res.headers.get('content-type') || '';
+            if (!res.ok) {
+                if (res.status === 401 || res.status === 403) {
+                    showToast('Session expired. Please login again.', 'error');
+                    setTimeout(function() { location.href = '/login.html'; }, 1500);
+                    return null;
+                }
+                if (contentType.indexOf('application/json') !== -1) {
+                    return res.json().then(function(d) { showToast(d.error || 'Server error.', 'error'); return null; });
+                }
+                showToast('Server error: ' + res.status, 'error');
+                return null;
+            }
+            return res.json();
+        })
+        .then(function(data) {
+            if (!data) return;
+            showToast(data.imageUrl ? 'Product added!' : 'Product added (no image).', 'success');
+            document.getElementById('f-name').value  = '';
+            document.getElementById('f-price').value = '';
+            document.getElementById('f-desc').value  = '';
+            document.getElementById('f-image').value = '';
+            document.getElementById('preview-wrap').style.display = 'none';
+            setTimeout(function() { showTab('shop'); }, 1000);
+        })
+        .catch(function(e) {
+            showToast('Error: ' + e.message, 'error');
+        })
+        .finally(function() {
+            btn.disabled = false;
+            btn.textContent = 'Add to Shop';
+        });
+}
+
+function showToast(msg, type) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast ' + (type || 'success') + ' show';
+    setTimeout(function() { t.classList.remove('show'); }, 3000);
+}
+
+// On page load: check session, show correct tabs
+fetch('/api/admin/check', { credentials: 'same-origin' })
+    .then(function(r) {
+        if (r.ok) {
+            document.getElementById('login-btn').style.display  = 'none';
+            document.getElementById('admin-tab').style.display  = '';
+            document.getElementById('logout-btn').style.display = '';
+        }
+    })
+    .catch(function() {});
+
+loadProducts();
+setInterval(loadProducts, 10000);
+</script>
+</body>
+</html>

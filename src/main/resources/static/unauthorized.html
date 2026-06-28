@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Access Denied</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --rose: #c0666a; --rose-lt: #f5e6e7; --ink: #1e1a1b;
+            --muted: #7a6f70; --sand: #faf7f5; --white: #ffffff; --border: #ecddd9;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--sand);
+            color: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 3rem 2.5rem;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 4px 24px rgba(192,102,106,0.10);
+        }
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 1.2rem;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--rose);
+            margin-bottom: 0.75rem;
+        }
+        p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 0.5rem;
+        }
+        .contact {
+            margin-top: 1.5rem;
+            background: var(--rose-lt);
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+            font-size: 0.88rem;
+            color: var(--ink);
+        }
+        .contact strong { color: var(--rose); }
+        .btn {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 10px 28px;
+            background: var(--rose);
+            color: var(--white);
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #a8484c; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">&#128274;</div>
+        <h1>Access Denied</h1>
+        <p>You do not have permission to perform this action.</p>
+        <p>This area is restricted to authorized administrators only.</p>
+        <div class="contact">
+            <strong>Need access?</strong><br/>
+            Please contact the system administrator to request the necessary permissions.
+        </div>
+        <a href="/" class="btn">&#8592; Back to Shop</a>
+    </div>
+</body>
+</html>

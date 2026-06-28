@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Admin Login — Aunty's Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+          --rose: #c0666a; --rose-lt: #f5e6e7;
+          --ink: #1e1a1b;  --muted: #7a6f70;
+          --sand: #faf7f5; --white: #ffffff;
+          --border: #ecddd9;
+        }
+        body {
+          font-family: 'Inter', sans-serif;
+          background: var(--sand);
+          display: flex; align-items: center; justify-content: center;
+          min-height: 100vh;
+        }
+        .card {
+          background: var(--white);
+          border: 1px solid var(--border);
+          border-radius: 16px;
+          padding: 2.5rem;
+          width: 100%; max-width: 380px;
+          box-shadow: 0 4px 24px rgba(192,102,106,0.10);
+        }
+        .logo {
+          font-family: 'Playfair Display', serif;
+          font-size: 1.6rem; color: var(--rose);
+          text-align: center; margin-bottom: 0.3rem;
+        }
+        .logo span { color: var(--ink); }
+        .sub {
+          text-align: center; color: var(--muted);
+          font-size: 0.85rem; margin-bottom: 2rem;
+        }
+        label {
+          display: block; font-size: 0.82rem;
+          font-weight: 500; margin-bottom: 6px; color: var(--ink);
+        }
+        input {
+          width: 100%; padding: 10px 14px;
+          border: 1.5px solid var(--border);
+          border-radius: 8px; font-size: 0.9rem;
+          font-family: 'Inter', sans-serif;
+          outline: none; margin-bottom: 1.2rem;
+          transition: border-color 0.2s;
+        }
+        input:focus { border-color: var(--rose); }
+        button {
+          width: 100%; padding: 12px;
+          background: var(--rose); color: white;
+          border: none; border-radius: 8px;
+          font-size: 0.95rem; font-weight: 600;
+          cursor: pointer; font-family: 'Inter', sans-serif;
+          transition: background 0.2s;
+        }
+        button:hover { background: #a8484c; }
+        .error {
+          background: #fde8e8; color: #c0444a;
+          padding: 10px 14px; border-radius: 8px;
+          font-size: 0.85rem; margin-bottom: 1rem;
+          display: none;
+        }
+        .error.show { display: block; }
+        .back {
+          display: block; text-align: center;
+          margin-top: 1.2rem; font-size: 0.85rem;
+          color: var(--muted); text-decoration: none;
+        }
+        .back:hover { color: var(--rose); }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="logo">Aunty's <span>Shop</span></div>
+    <div class="sub">Admin login</div>
+
+    <div class="error" id="err-box">
+        Incorrect username or password. Try again.
+    </div>
+
+    <form action="/perform_login" method="POST">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="admin" autofocus/>
+        <label>Password</label>
+        <input type="password" name="password" placeholder="••••••••"/>
+        <button type="submit">Login</button>
+    </form>
+
+    <a href="/" class="back">← Back to Shop</a>
+</div>
+
+<script>
+    // Show error if ?error=true in URL
+    if (new URLSearchParams(location.search).get('error')) {
+      document.getElementById('err-box').classList.add('show');
+    }
+</script>
+</body>
+</html>

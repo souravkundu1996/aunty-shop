@@ -1,0 +1,4 @@
+      PID    PPID    PGID     WINPID   TTY         UID    STIME COMMAND
+     1472    1471    1472      24464  pty0      197609 12:57:08 /usr/bin/bash
+     1471       1    1471      22140  ?         197609 12:57:08 /usr/bin/mintty
+     1498    1472    1498      23284  pty0      197609 13:01:06 /usr/bin/PS
