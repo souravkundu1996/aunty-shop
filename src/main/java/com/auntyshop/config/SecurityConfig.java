@@ -34,9 +34,10 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll()
-                .requestMatchers("/", "/index.html", "/login.html", "/unauthorized.html", "/error").permitAll()
+                .requestMatchers("/", "/index.html", "/login.html", "/unauthorized.html", "/error", "/order.html").permitAll()
                 .requestMatchers("/uploads/**").permitAll()
                 .requestMatchers("/h2-console/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/order/notify").permitAll()
                 .requestMatchers(HttpMethod.POST,   "/api/products/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT,    "/api/products/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("ADMIN")

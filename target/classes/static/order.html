@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Your Order - Rakhi's Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+          --rose:    #c0666a;
+          --rose-lt: #f5e6e7;
+          --ink:     #1e1a1b;
+          --muted:   #7a6f70;
+          --sand:    #faf7f5;
+          --white:   #ffffff;
+          --border:  #ecddd9;
+          --radius:  14px;
+          --shadow:  0 4px 24px rgba(192,102,106,0.10);
+          --green:   #2d7a4f;
+          --green-lt:#e6f4ed;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--sand); color: var(--ink); min-height: 100vh; }
+
+        header {
+          background: var(--white); border-bottom: 1px solid var(--border);
+          padding: 0 2rem; display: flex; align-items: center;
+          justify-content: space-between; height: 68px;
+          position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--rose); }
+        .logo span { color: var(--ink); }
+        .back-btn {
+          padding: 8px 18px; background: transparent; border: 1.5px solid var(--border);
+          border-radius: 8px; font-size: 0.85rem; font-weight: 500; cursor: pointer;
+          color: var(--muted); text-decoration: none; transition: all 0.2s;
+        }
+        .back-btn:hover { border-color: var(--rose); color: var(--rose); }
+
+        main { max-width: 680px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.4rem; }
+        .section-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+
+        /* Order summary card */
+        .order-card {
+          background: var(--white); border-radius: var(--radius);
+          border: 1px solid var(--border); box-shadow: var(--shadow);
+          overflow: hidden; margin-bottom: 1.5rem;
+        }
+        .order-card-header {
+          padding: 1rem 1.5rem; background: var(--rose-lt);
+          font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
+          letter-spacing: 1px; color: var(--rose);
+        }
+        .order-item {
+          display: flex; align-items: center; gap: 1rem;
+          padding: 1rem 1.5rem; border-bottom: 1px solid var(--border);
+        }
+        .order-item:last-child { border-bottom: none; }
+        .order-item-img {
+          width: 56px; height: 56px; border-radius: 10px; overflow: hidden;
+          background: var(--rose-lt); display: flex; align-items: center;
+          justify-content: center; font-size: 1.8rem; flex-shrink: 0;
+        }
+        .order-item-img img { width: 100%; height: 100%; object-fit: cover; }
+        .order-item-info { flex: 1; }
+        .order-item-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 3px; }
+        .order-item-cat { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .order-item-right { text-align: right; }
+        .order-item-qty { font-size: 0.82rem; color: var(--muted); margin-bottom: 3px; }
+        .order-item-subtotal { font-size: 1rem; font-weight: 600; color: var(--ink); }
+        .order-item-subtotal::before { content: '\20B9'; font-size: 0.8rem; vertical-align: super; margin-right: 1px; }
+
+        /* Qty controls in order page */
+        .qty-box { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+        .qty-btn {
+          width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--border);
+          background: var(--white); color: var(--ink); font-size: 1rem; font-weight: 600;
+          cursor: pointer; display: flex; align-items: center; justify-content: center;
+          transition: border-color 0.2s;
+        }
+        .qty-btn:hover { border-color: var(--rose); color: var(--rose); }
+        .qty-num { font-size: 0.9rem; font-weight: 600; min-width: 18px; text-align: center; }
+        .remove-btn {
+          font-size: 0.75rem; color: var(--muted); background: none;
+          border: none; cursor: pointer; margin-left: 4px; text-decoration: underline;
+        }
+        .remove-btn:hover { color: var(--rose); }
+
+        /* Total */
+        .total-row {
+          display: flex; justify-content: space-between; align-items: center;
+          padding: 1.2rem 1.5rem; background: var(--white);
+          border-radius: var(--radius); border: 1px solid var(--border);
+          box-shadow: var(--shadow); margin-bottom: 1.5rem;
+        }
+        .total-label { font-size: 1rem; font-weight: 600; color: var(--muted); }
+        .total-amount { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--ink); font-weight: 700; }
+        .total-amount::before { content: '\20B9'; font-size: 1rem; vertical-align: super; margin-right: 2px; }
+
+        /* Customer details form */
+        .detail-card {
+          background: var(--white); border-radius: var(--radius);
+          border: 1px solid var(--border); padding: 1.5rem;
+          box-shadow: var(--shadow); margin-bottom: 1.5rem;
+        }
+        .detail-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 1.2rem; color: var(--ink); }
+        .field { margin-bottom: 1rem; }
+        .field label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--muted); margin-bottom: 5px; }
+        .field input, .field textarea {
+          width: 100%; padding: 10px 14px; border: 1.5px solid var(--border);
+          border-radius: 8px; font-size: 0.9rem; font-family: 'Inter', sans-serif;
+          color: var(--ink); outline: none; transition: border-color 0.2s;
+        }
+        .field input:focus, .field textarea:focus { border-color: var(--rose); }
+        .field textarea { resize: vertical; min-height: 70px; }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        /* Place order btn */
+        .place-btn {
+          width: 100%; padding: 14px; background: var(--rose); color: var(--white);
+          border: none; border-radius: 10px; font-size: 1rem; font-weight: 700;
+          cursor: pointer; font-family: 'Inter', sans-serif; transition: background 0.2s, transform 0.1s;
+          letter-spacing: 0.3px;
+        }
+        .place-btn:hover { background: #a8484c; }
+        .place-btn:active { transform: scale(0.98); }
+
+        /* Empty cart */
+        .empty-cart { text-align: center; padding: 4rem 2rem; color: var(--muted); }
+        .empty-cart .icon { font-size: 3.5rem; margin-bottom: 1rem; }
+        .empty-cart h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--ink); margin-bottom: 0.5rem; }
+
+        /* Confirmation screen */
+        #confirmation { display: none; text-align: center; }
+        .confirm-icon { font-size: 5rem; margin-bottom: 1rem; }
+        .confirm-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--green); margin-bottom: 0.75rem; }
+        .confirm-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 2rem; }
+        .confirm-box {
+          background: var(--green-lt); border: 1px solid #b3d9c4; border-radius: var(--radius);
+          padding: 1.5rem; margin-bottom: 2rem; text-align: left;
+        }
+        .confirm-box h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--green); margin-bottom: 1rem; }
+        .confirm-item { display: flex; justify-content: space-between; font-size: 0.9rem; padding: 5px 0; border-bottom: 1px dashed #b3d9c4; }
+        .confirm-item:last-child { border-bottom: none; font-weight: 700; padding-top: 10px; }
+        .home-btn {
+          display: inline-block; padding: 12px 32px; background: var(--rose); color: var(--white);
+          border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem;
+          transition: background 0.2s;
+        }
+        .home-btn:hover { background: #a8484c; }
+
+        @media (max-width: 600px) {
+          header { padding: 0 1rem; }
+          .logo { font-size: 1.2rem; }
+          .row-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Rakhi's<span> Collection</span></div>
+    <a href="/" class="back-btn">&#8592; Back to Shop</a>
+</header>
+
+<main>
+    <!-- ORDER FORM -->
+    <div id="order-view">
+        <h1 class="section-title">Your Order</h1>
+        <p class="section-sub" id="order-sub">Review your items before placing the order.</p>
+
+        <!-- Cart items -->
+        <div class="order-card" id="order-items-card">
+            <div class="order-card-header">Order Items</div>
+            <div id="order-items-list"></div>
+        </div>
+
+        <!-- Total -->
+        <div class="total-row">
+            <span class="total-label">Total Amount</span>
+            <span class="total-amount" id="order-total">0</span>
+        </div>
+
+        <!-- Customer details -->
+        <div class="detail-card">
+            <div class="detail-title">&#128100; Your Details</div>
+            <div class="row-2">
+                <div class="field">
+                    <label>Name *</label>
+                    <input type="text" id="c-name" placeholder="Your full name" />
+                </div>
+                <div class="field">
+                    <label>Phone *</label>
+                    <input type="text" id="c-phone" placeholder="10-digit number" maxlength="10" />
+                </div>
+            </div>
+            <div class="field">
+                <label>Delivery Address *</label>
+                <textarea id="c-address" placeholder="House / Street / Area / City"></textarea>
+            </div>
+            <div class="field">
+                <label>Note (optional)</label>
+                <input type="text" id="c-note" placeholder="Any special instructions..." />
+            </div>
+        </div>
+
+        <button class="place-btn" onclick="placeOrder()">&#10003; Place Order</button>
+    </div>
+
+    <!-- EMPTY CART -->
+    <div class="empty-cart" id="empty-cart" style="display:none;">
+        <div class="icon">&#128722;</div>
+        <h3>Your cart is empty</h3>
+        <p>Go back and add some products first.</p><br/>
+        <a href="/" class="home-btn">&#8592; Back to Shop</a>
+    </div>
+
+    <!-- CONFIRMATION -->
+    <div id="confirmation">
+        <div class="confirm-icon">&#127881;</div>
+        <div class="confirm-title">Order Placed!</div>
+        <div class="confirm-sub">
+            Thank you! Your order has been received.<br/>
+            We will contact you shortly to confirm delivery.
+        </div>
+        <div class="confirm-box">
+            <h4>&#128203; Order Summary</h4>
+            <div id="confirm-items"></div>
+        </div>
+        <a href="/" class="home-btn">&#128722; Continue Shopping</a>
+    </div>
+</main>
+
+<script>
+var allProducts = [];
+var cart = {};  // { id: qty }
+
+/* Parse cart from URL: ?cart=id:qty,id:qty */
+function parseCart() {
+    var params = new URLSearchParams(location.search);
+    var cartParam = params.get('cart');
+    if (!cartParam) return;
+    var pairs = cartParam.split(',');
+    for (var i = 0; i < pairs.length; i++) {
+        var parts = pairs[i].split(':');
+        if (parts.length === 2) {
+            var id  = parseInt(parts[0], 10);
+            var qty = parseInt(parts[1], 10);
+            if (!isNaN(id) && qty > 0) cart[id] = qty;
+        }
+    }
+}
+
+function getProduct(id) {
+    for (var i = 0; i < allProducts.length; i++) {
+        if (allProducts[i].id === id) return allProducts[i];
+    }
+    return null;
+}
+
+function renderOrder() {
+    var keys = Object.keys(cart);
+    if (!keys.length) {
+        document.getElementById('order-view').style.display = 'none';
+        document.getElementById('empty-cart').style.display = '';
+        return;
+    }
+
+    var list = document.getElementById('order-items-list');
+    var html = '';
+    var total = 0;
+
+    for (var i = 0; i < keys.length; i++) {
+        var id  = parseInt(keys[i], 10);
+        var qty = cart[id];
+        var p   = getProduct(id);
+        if (!p) continue;
+
+        var subtotal = p.price * qty;
+        total += subtotal;
+
+        var imgHtml = p.imageUrl
+            ? '<img src="' + p.imageUrl + '" alt="' + p.name + '" onerror="this.parentElement.innerHTML=\'&#127873;\'" />'
+            : (p.category === 'CAKE' ? '&#127874;' : '&#128092;');
+
+        html += '<div class="order-item" id="order-item-' + id + '">'
+             +    '<div class="order-item-img">' + imgHtml + '</div>'
+             +    '<div class="order-item-info">'
+             +      '<div class="order-item-name">' + p.name + '</div>'
+             +      '<div class="order-item-cat">' + p.category + '</div>'
+             +      '<div class="qty-box">'
+             +        '<button class="qty-btn" onclick="adjustQty(' + id + ', -1)">&#8722;</button>'
+             +        '<span class="qty-num" id="oqty-' + id + '">' + qty + '</span>'
+             +        '<button class="qty-btn" onclick="adjustQty(' + id + ', 1)">&#43;</button>'
+             +        '<button class="remove-btn" onclick="removeItem(' + id + ')">Remove</button>'
+             +      '</div>'
+             +    '</div>'
+             +    '<div class="order-item-right">'
+             +      '<div class="order-item-qty">x' + qty + ' @ &#8377;' + p.price + '</div>'
+             +      '<div class="order-item-subtotal" id="osub-' + id + '">' + subtotal + '</div>'
+             +    '</div>'
+             +  '</div>';
+    }
+
+    list.innerHTML = html;
+    document.getElementById('order-total').textContent = total;
+}
+
+function adjustQty(id, delta) {
+    var current = cart[id] || 0;
+    var newVal = current + delta;
+    if (newVal <= 0) {
+        removeItem(id);
+        return;
+    }
+    cart[id] = newVal;
+    var p = getProduct(id);
+    if (!p) return;
+    document.getElementById('oqty-' + id).textContent = newVal;
+    document.getElementById('osub-' + id).textContent = (p.price * newVal);
+    recalcTotal();
+}
+
+function removeItem(id) {
+    delete cart[id];
+    var el = document.getElementById('order-item-' + id);
+    if (el) el.remove();
+    recalcTotal();
+    var keys = Object.keys(cart);
+    if (!keys.length) {
+        document.getElementById('order-view').style.display = 'none';
+        document.getElementById('empty-cart').style.display = '';
+    }
+}
+
+function recalcTotal() {
+    var total = 0;
+    var keys = Object.keys(cart);
+    for (var i = 0; i < keys.length; i++) {
+        var id = parseInt(keys[i], 10);
+        var p  = getProduct(id);
+        if (p) total += p.price * cart[id];
+    }
+    document.getElementById('order-total').textContent = total;
+}
+
+function placeOrder() {
+    var name    = document.getElementById('c-name').value.trim();
+    var phone   = document.getElementById('c-phone').value.trim();
+    var address = document.getElementById('c-address').value.trim();
+    var note    = document.getElementById('c-note').value.trim();
+
+    if (!name)    { alert('Please enter your name.'); return; }
+    if (!phone || phone.length < 10) { alert('Please enter a valid 10-digit phone number.'); return; }
+    if (!address) { alert('Please enter your delivery address.'); return; }
+
+    var keys = Object.keys(cart);
+    var total = 0;
+    var items = [];
+    var itemsHtml = '';
+
+    for (var i = 0; i < keys.length; i++) {
+        var id  = parseInt(keys[i], 10);
+        var qty = cart[id];
+        var p   = getProduct(id);
+        if (!p) continue;
+        var sub = p.price * qty;
+        total += sub;
+        items.push({ name: p.name, qty: qty, price: p.price, subtotal: sub });
+        itemsHtml += '<div class="confirm-item">'
+                   +   '<span>' + p.name + ' x' + qty + '</span>'
+                   +   '<span>&#8377;' + sub + '</span>'
+                   + '</div>';
+    }
+    itemsHtml += '<div class="confirm-item"><span>Total</span><span>&#8377;' + total + '</span></div>';
+    itemsHtml += '<div class="confirm-item" style="font-weight:400;color:var(--muted)">'
+               +   '<span>&#128100; ' + name + ' &nbsp; &#128222; ' + phone + '</span>'
+               + '</div>';
+
+    // Disable button while sending
+    var btn = document.querySelector('.place-btn');
+    btn.disabled = true;
+    btn.textContent = 'Placing Order...';
+
+    fetch('/api/order/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            customerName:  name,
+            customerPhone: phone,
+            address:       address,
+            note:          note,
+            items:         items,
+            total:         total
+        })
+    })
+    .then(function(res) {
+        if (!res.ok) { throw new Error('Server error: ' + res.status); }
+        return res.json();
+    })
+    .then(function() {
+        document.getElementById('confirm-items').innerHTML = itemsHtml;
+        document.getElementById('order-view').style.display = 'none';
+        document.getElementById('confirmation').style.display = '';
+        window.scrollTo(0, 0);
+    })
+    .catch(function(e) {
+        alert('Could not place order: ' + e.message + '. Please try again.');
+        btn.disabled = false;
+        btn.textContent = '\u2713 Place Order';
+    });
+}
+
+/* ── INIT ── */
+parseCart();
+fetch('/api/products', { credentials: 'same-origin' })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+        allProducts = data;
+        renderOrder();
+    })
+    .catch(function() {
+        document.getElementById('order-view').style.display = 'none';
+        document.getElementById('empty-cart').style.display = '';
+        document.getElementById('empty-cart').innerHTML = '<div class="icon">&#9888;</div><h3>Could not load products</h3><p>Please check your connection.</p><br/><a href="/" class="home-btn">Back to Shop</a>';
+    });
+</script>
+</body>
+</html>
